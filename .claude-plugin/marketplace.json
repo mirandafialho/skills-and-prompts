@@ -12,7 +12,7 @@
       "name": "mf-skills",
       "source": "./",
       "description": "Code review and GitHub issue and PR workflow skills (mf-code-review, mf-analyze-bug, mf-fix-issue, mf-fix-review-feedback, mf-l2-support-update, mf-move-card-to-review, mf-close-out-issue).",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "license": "MIT"
     }
   ]

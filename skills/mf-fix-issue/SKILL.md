@@ -1,6 +1,6 @@
 ---
 name: mf-fix-issue
-description: Fix a GitHub issue on the right branch. Find the root cause, reproduce it with a failing test where possible, make the smallest change that fixes it within the issue's scope, and run the repository's tests, linters and build. Use when the user asks to fix, solve, resolve or implement an issue or bug ("fix #123", "work on this issue", "can you solve this bug?", "resolve a issue 123"). It does not commit, push, open a PR or comment unless asked. To investigate without changing code, use mf-analyze-bug instead.
+description: "Fix a GitHub issue on the right branch. Find the root cause, reproduce it with a failing test where possible, make the smallest change that fixes it within the issue's scope, and run the repository's tests, linters and build. Use when the user asks to fix, solve, resolve or implement an issue or bug (\"fix #123\", \"work on this issue\", \"can you solve this bug?\", \"resolve a issue 123\"). It does not commit, push, open a PR or comment unless asked. To investigate without changing code, use mf-analyze-bug instead."
 ---
 
 # Fix the Issue

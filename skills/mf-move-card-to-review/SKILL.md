@@ -1,7 +1,7 @@
 ---
 name: mf-move-card-to-review
 disable-model-invocation: true
-description: Once a PR is open and waiting for review, post a short comment on its linked GitHub issue and move the issue's card on the GitHub Project board to the review column. Use when the user asks to move a card or issue to review, update the board for a PR, or tell the issue that a fix is awaiting review ("move the card for PR #45 to review", "the PR is up, update the board", "move o card pra review"). It never closes the issue, merges the PR or deploys.
+description: "Once a PR is open and waiting for review, post a short comment on its linked GitHub issue and move the issue's card on the GitHub Project board to the review column. Use when the user asks to move a card or issue to review, update the board for a PR, or tell the issue that a fix is awaiting review (\"move the card for PR #45 to review\", \"the PR is up, update the board\", \"move o card pra review\"). It never closes the issue, merges the PR or deploys."
 ---
 
 # Move Card to Review

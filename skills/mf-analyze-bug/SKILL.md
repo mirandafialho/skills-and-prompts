@@ -1,6 +1,6 @@
 ---
 name: mf-analyze-bug
-description: Investigate a GitHub issue before anyone starts a fix and write a structured bug analysis for support and developers. The analysis covers actual vs expected behavior, the rules that govern the feature, code findings marked confirmed or suspected, next steps and what to tell the customer. Read-only, it changes no code. Use when the user asks to analyze, investigate, triage or diagnose an issue or bug ("analyze issue #123", "what's going on with this bug?", "is this a bug or expected behavior?", "analisa a issue 123"), or wants the root cause before deciding on a fix. To fix the issue, use mf-fix-issue instead.
+description: "Investigate a GitHub issue before anyone starts a fix and write a structured bug analysis for support and developers. The analysis covers actual vs expected behavior, the rules that govern the feature, code findings marked confirmed or suspected, next steps and what to tell the customer. Read-only, it changes no code. Use when the user asks to analyze, investigate, triage or diagnose an issue or bug (\"analyze issue #123\", \"what's going on with this bug?\", \"is this a bug or expected behavior?\", \"analisa a issue 123\"), or wants the root cause before deciding on a fix. To fix the issue, use mf-fix-issue instead."
 ---
 
 # Analyze the Bug

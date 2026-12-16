@@ -1,6 +1,6 @@
 ---
 name: mf-fix-review-feedback
-description: Address the unresolved review feedback on a GitHub PR. Read every review thread, decide which comments are valid within the scope of the linked issue, make the smallest fix for each, run the tests, and report what was fixed and what was skipped and why. Use when the user asks to fix, address, apply or handle review comments or requested changes on a PR ("fix the review comments on #45", "address the feedback", "the reviewer asked for changes", "corrige os comentários do review"). It does not commit, push, reply to reviewers or resolve threads unless asked.
+description: "Address the unresolved review feedback on a GitHub PR. Read every review thread, decide which comments are valid within the scope of the linked issue, make the smallest fix for each, run the tests, and report what was fixed and what was skipped and why. Use when the user asks to fix, address, apply or handle review comments or requested changes on a PR (\"fix the review comments on #45\", \"address the feedback\", \"the reviewer asked for changes\", \"corrige os comentários do review\"). It does not commit, push, reply to reviewers or resolve threads unless asked."
 ---
 
 # Fix the Code from Review

@@ -111,6 +111,7 @@ The agent picks a skill up automatically when a request matches its description.
 
 - All skills ship in the `mf-skills` plugin (`.claude-plugin/`). Bump `version` in `plugin.json` and `marketplace.json` when a skill changes.
 - One skill per folder under `skills/`, named in kebab-case with the `mf-` prefix (for example `mf-code-review`), with a `SKILL.md` at its root. The folder name and the `name` field in `SKILL.md` must match.
+- Wrap the `description` in `SKILL.md` frontmatter in double quotes, escaping inner quotes as `\"`. In an unquoted YAML value, ` #` starts a comment, so an example such as `"fix #123"` cuts the description short when it is loaded.
 - Keep `SKILL.md` focused on the workflow; move long checklists and templates into `references/`.
 - Keep prompts and skills generic; put project-specific details in placeholders or project overlay files.
 - Prompts that act on GitHub on the user's behalf should say what they must not do (merge, close, push) and mark AI-generated comments as such.
