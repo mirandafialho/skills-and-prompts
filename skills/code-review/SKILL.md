@@ -100,7 +100,7 @@ Always show the review to the user before anything goes to GitHub. Use this shap
 - <files skipped, things you couldn't verify>
 ```
 
-Order findings by severity, then by file. Use the language the user writes in, unless the PR description and existing review comments are in another language; then write the PR comments in that language (a PipeRun PR written in Portuguese gets comments in Portuguese).
+Order findings by severity, then by file. Use the language the user writes in, unless the PR description and existing review comments are in another language; then write the PR comments in that language (a PR written in Portuguese gets comments in Portuguese).
 
 If there are no findings, say so plainly and briefly. Don't invent nits to fill the space.
 

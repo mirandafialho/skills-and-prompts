@@ -15,6 +15,7 @@ Good prompts and skills take many rounds of iteration to get right. This reposit
 
 ```
 .
+├── LICENSE             # MIT license
 ├── PROMPTS.md          # Reusable prompts for GitHub-based workflows
 ├── skills/             # Agent skills, one folder per skill
 │   └── code-review/
@@ -29,6 +30,7 @@ Good prompts and skills take many rounds of iteration to get right. This reposit
 
 | Prompt | What it does |
 | --- | --- |
+| Analyze the Bug | Investigates an issue before any fix and writes a structured analysis for support and developers |
 | Fix the Issue | Finds the root cause of an issue and makes the smallest tested fix |
 | Update L2 Support | Writes a plain-language status update for the support team |
 | Code Review | Reviews a PR against its linked issue and submits one GitHub review |
@@ -65,3 +67,7 @@ The agent picks the skill up automatically when a request matches its descriptio
 - Keep `SKILL.md` focused on the workflow; move long checklists and templates into `references/`.
 - Keep prompts and skills generic; put project-specific details in placeholders or project overlay files.
 - Prompts that act on GitHub on the user's behalf should say what they must not do (merge, close, push) and mark AI-generated comments as such.
+
+## License
+
+Released under the [MIT License](LICENSE). You are free to use, adapt and share these prompts and skills.
