@@ -1,6 +1,6 @@
 {
   "name": "mf-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Code review and GitHub issue and PR workflow skills. mf-code-review reviews PRs, branches and local diffs when asked to \"review\", \"revisa esse PR\" or \"is this ready to merge?\", against the project's rules and the linked issue, and posts one GitHub review after you confirm. It also runs on Claude Code on the web. The other skills analyze a bug, fix an issue, fix review feedback, update L2 support, move a card to review and close out an issue.",
   "author": {
     "name": "mirandafialho",

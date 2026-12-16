@@ -1,5 +1,6 @@
 ---
 name: mf-code-review
+argument-hint: "[PR number | branch] [what to focus on]"
 description: Code review for PRs, branches and local diffs. Use when the user asks to review, check or audit a PR or diff ("revisa esse PR", "is this ready to merge?", "anything wrong with my changes?") or wants a second pair of eyes before a PR or commit. Reviews like a senior engineer for bugs, security, performance, tests and conventions in Laravel/PHP, Vue 3, JS/TS and Node.js, against the project's rules and the linked issue, then posts one GitHub review after the user confirms.
 ---
 
@@ -11,7 +12,19 @@ The goal of a review is to find the problems a careful senior teammate would cat
 
 The workflow runs the same way in Claude Code on the web, in the terminal and in an IDE. It reads GitHub only through `gh api` REST and reads code only through read-only git, because those are the paths that work everywhere.
 
-## 0. Work out the environment
+## 0. Before you start
+
+### Which review skill to run
+
+Do this before anything else. List the repository's own review skills: `ls -d .claude/skills/*review*/ 2>/dev/null`, keeping the folders that have a `SKILL.md`.
+
+- If there are none, go on with this skill.
+- If the user called this skill by name (`/mf-skills:mf-code-review`, `/mf-code-review`, or "use mf-code-review" in the request), go on with this skill. Mention the project's skill in the output (step 4, check 5), but don't ask.
+- Otherwise, ask the user which one to run before doing any review work. Use `AskUserQuestion` if it exists, with one option per skill: this one (`mf-code-review`: a generic review against the project's rules and the linked issue, posted only after confirmation) and each project skill (`/<name>`, with the first line of its `description`). Without `AskUserQuestion`, ask in a short reply that ends with the question in a paragraph of its own, and wait.
+  - The user picks this skill: go on.
+  - The user picks a project skill: stop this skill. Hand over by invoking the chosen skill with the Skill tool and the user's original request. If the Skill tool isn't available, tell the user to type `/<name>` followed by their request.
+
+### Environment
 
 Run `echo "${CLAUDE_CODE_REMOTE:-}"` once. `true` means Claude Code on the web (a fresh container, a user who reads only your text replies, often on a phone). Anything else means a terminal or IDE.
 
@@ -134,7 +147,7 @@ Run these for every PR review, not only when something looks off:
 2. **CI on the head.** Read `gh api "repos/{o}/{r}/commits/<head_sha>/check-runs?per_page=100&page=N" --jq '.check_runs[] | {name,status,conclusion,html_url}'`. Report every check that failed, was skipped, was cancelled or is still pending. A green check is evidence for the acceptance-criteria table.
 3. **A base that moved.** If the PR merged the base after the testing described in its body, or the base got new commits since the merge base, simulate the merge without touching the working tree: `git merge-tree --write-tree origin/<head-ref> origin/<base-ref>`. The first line of the output is a tree id (conflicts are listed after it). Search that tree for what the PR may now break, such as an old import or a renamed symbol: `git grep -n '<pattern>' <tree-id>`.
 4. **A rule newer than the PR.** For each project rule a finding relies on, find when it entered the base: `git log origin/<base-ref> -S'<a distinctive phrase of the rule>' --format='%h %ad' --date=short -- <rule-file>`. Compare that date with the PR's commit dates (from the commits endpoint). If the rule arrived after the commits, say so in the finding ("this rule landed on <date>, after these commits"). The author couldn't have followed it, so the tone becomes "worth aligning" rather than "you missed this".
-5. **The project's own review tooling.** If the repo has a review skill (`.claude/skills/*review*/`) or review agents (`.claude/agents/`), mention it in the output by name. Never invoke it yourself.
+5. **The project's own review tooling.** If the repo has a review skill (`.claude/skills/*review*/`) or review agents (`.claude/agents/`), mention it in the output by name. Never invoke it yourself. The only hand-over is the one the user chooses in step 0.
 
 ## 5. Verify before reporting
 
