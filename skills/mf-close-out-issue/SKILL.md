@@ -1,7 +1,7 @@
 ---
 name: mf-close-out-issue
 disable-model-invocation: true
-description: Write and post the closing summary on a GitHub issue, covering what was found, what was done and, when it applies, the release or deployment status, using the project's template for that kind of issue. Use when the user asks to close out, wrap up or write the final update on an issue ("close out #123", "post the closing comment", "wrap up this issue", "fecha a issue 123 com um resumo"). It posts the comment but never closes the issue itself.
+description: "Write and post the closing summary on a GitHub issue, covering what was found, what was done and, when it applies, the release or deployment status, using the project's template for that kind of issue. Use when the user asks to close out, wrap up or write the final update on an issue (\"close out #123\", \"post the closing comment\", \"wrap up this issue\", \"fecha a issue 123 com um resumo\"). It posts the comment but never closes the issue itself."
 ---
 
 # Close Out an Issue

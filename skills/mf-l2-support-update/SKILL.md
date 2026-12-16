@@ -1,7 +1,7 @@
 ---
 name: mf-l2-support-update
 disable-model-invocation: true
-description: Post a plain-language status update for the L2 support team on a GitHub issue. It checks every linked PR (reviews, open threads, CI, conflicts, merge, release and deployment) and does not repeat an unchanged update too soon. Use when the user asks to update, notify or post a status for support or L2 on an issue ("update L2 on #123", "post a support update", "what should support tell the customer about this issue?", "atualiza o suporte sobre a issue 123"). If the user only wants to see or draft the update, return it without posting.
+description: "Post a plain-language status update for the L2 support team on a GitHub issue. It checks every linked PR (reviews, open threads, CI, conflicts, merge, release and deployment) and does not repeat an unchanged update too soon. Use when the user asks to update, notify or post a status for support or L2 on an issue (\"update L2 on #123\", \"post a support update\", \"what should support tell the customer about this issue?\", \"atualiza o suporte sobre a issue 123\"). If the user only wants to see or draft the update, return it without posting."
 ---
 
 # Update L2 Support
