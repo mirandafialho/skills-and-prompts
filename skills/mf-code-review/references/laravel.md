@@ -1,12 +1,12 @@
 # Laravel / PHP review checklist
 
-Reminders of what tends to go wrong in Laravel code. Check the project's Laravel version and its overlay rules first; some items don't apply to every project.
+Reminders of what tends to go wrong in Laravel code. Check the project's Laravel version and its own review rules first; some items don't apply to every project.
 
 ## Contents
 - Authorization and tenancy
 - Validation and mass assignment
 - Queries and Eloquent
-- Migrations (PostgreSQL)
+- Migrations
 - Transactions, queues and events
 - Caching and Redis
 - API responses
@@ -35,10 +35,10 @@ Reminders of what tends to go wrong in Laravel code. Check the project's Laravel
 - Accessors/appends that run a query per model when serialized.
 - Money as float: use integers (cents) or decimal strings/`brick/money`.
 
-## Migrations (PostgreSQL)
+## Migrations
 - `down()` should reverse `up()`, or the migration states it is irreversible on purpose.
 - New foreign keys and columns used in `where`/`orderBy`/joins get an index.
-- On large tables: `CREATE INDEX` without `CONCURRENTLY` blocks writes for the whole build; in Laravel that means a raw statement and `public $withinTransaction = false;`. Adding a `NOT NULL` column without a default fails on existing rows. Changing a column type rewrites the table.
+- On large tables, check what the database locks. PostgreSQL: `CREATE INDEX` without `CONCURRENTLY` blocks writes for the whole build; in Laravel that means a raw statement and `public $withinTransaction = false;`. MySQL/MariaDB: many `ALTER TABLE`s copy or lock the table unless they can run `ALGORITHM=INPLACE`/`INSTANT`, so big tables may need an online schema tool. On any engine, adding a `NOT NULL` column without a default fails on existing rows, and changing a column type rewrites the table.
 - Data backfills inside schema migrations on big tables: better as a separate, chunked command or job.
 - Renaming or dropping a column that running code (or a queued job payload) still reads: deploy order matters.
 

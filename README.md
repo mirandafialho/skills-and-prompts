@@ -15,6 +15,7 @@ Good prompts and skills take many rounds of iteration to get right. This reposit
 
 ```
 .
+├── .claude-plugin/     # Plugin and marketplace manifests (plugin mf-skills)
 ├── LICENSE             # MIT license
 ├── PROMPTS.md          # Reusable prompts for GitHub-based workflows
 ├── skills/             # Agent skills, one folder per skill
@@ -22,7 +23,8 @@ Good prompts and skills take many rounds of iteration to get right. This reposit
 │   ├── mf-close-out-issue/
 │   ├── mf-code-review/
 │   │   ├── SKILL.md    # Skill instructions and metadata
-│   │   └── references/ # Checklists and templates the skill loads on demand
+│   │   ├── references/ # Checklists and templates the skill loads on demand
+│   │   └── scripts/    # Helper scripts (review line validator, Python and Node)
 │   ├── mf-fix-issue/
 │   ├── mf-fix-review-feedback/
 │   ├── mf-l2-support-update/
@@ -55,7 +57,7 @@ Skills are folders with a `SKILL.md` file (name, description and instructions) a
 | [mf-analyze-bug](skills/mf-analyze-bug/SKILL.md) | Investigates an issue before any fix and writes a structured analysis for support and developers, without changing code |
 | [mf-fix-issue](skills/mf-fix-issue/SKILL.md) | Finds the root cause of an issue on the right branch and makes the smallest tested fix |
 | [mf-l2-support-update](skills/mf-l2-support-update/SKILL.md) | Checks every linked PR and posts a plain-language status update for L2 support, without repeating an unchanged update too soon |
-| [mf-code-review](skills/mf-code-review/SKILL.md) | Senior-level review of a PR, branch or local diff for Laravel/PHP and Vue 3/TypeScript projects, checked against the linked issue's acceptance criteria and posted as one GitHub review after confirmation |
+| [mf-code-review](skills/mf-code-review/SKILL.md) | Senior-level review of a PR, branch or local diff for Laravel/PHP, Vue 3, JavaScript/TypeScript and Node.js projects, checked against the project's rules and the linked issue's acceptance criteria, and posted as one GitHub review after confirmation. Works on Claude Code on the web |
 | [mf-fix-review-feedback](skills/mf-fix-review-feedback/SKILL.md) | Addresses valid, unresolved review feedback on a PR and explains what it skipped and why |
 | [mf-move-card-to-review](skills/mf-move-card-to-review/SKILL.md) | Comments on the linked issue and moves its project card to review once a PR is waiting for review |
 | [mf-close-out-issue](skills/mf-close-out-issue/SKILL.md) | Posts the closing summary on an issue (what was found, what was done, release status) without closing it |
@@ -64,21 +66,44 @@ The skills fill in the prompts' placeholders themselves: the repository comes fr
 
 `mf-l2-support-update`, `mf-move-card-to-review` and `mf-close-out-issue` post to GitHub without asking first, so they set `disable-model-invocation: true`: they run only when you type their slash command (for example `/mf-close-out-issue 123`), never on their own.
 
-The `mf-code-review` skill is generic on purpose. Project-specific rules belong in each project's own `.claude/review-rules.md`, which can be started from [project-rules-template.md](skills/mf-code-review/references/project-rules-template.md).
+The `mf-code-review` skill is generic on purpose. It reads each project's own rules: `CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, path-scoped `.github/instructions/*.instructions.md` and `.claude/rules/`, and `.claude/review-rules.md`, which can be started from [project-rules-template.md](skills/mf-code-review/references/project-rules-template.md).
+
+**Claude Code on the web:** `mf-code-review` uses only `gh api` REST calls and read-only git, so it works in web sessions, where the `gh pr`, `gh issue` and GraphQL commands are refused. The other skills still use those commands and work only in the terminal or IDE for now.
 
 ## Usage
 
 **Prompts:** copy a prompt from [PROMPTS.md](PROMPTS.md), fill in the placeholders, and paste it into your AI assistant.
 
-**Skills (Claude Code):** the skills need the [GitHub CLI](https://cli.github.com/) (`gh`), signed in; `mf-move-card-to-review` also needs the `project` scope (`gh auth refresh -s project`). Copy the skill folder into one of the skills directories:
+**Skills (Claude Code):** the skills need the [GitHub CLI](https://cli.github.com/) (`gh`), signed in; `mf-move-card-to-review` also needs the `project` scope (`gh auth refresh -s project`). `mf-code-review` also uses `python3` or `node` to check review comments before it posts them.
 
-- `~/.claude/skills/<skill-name>/` to use it in every project
-- `<project>/.claude/skills/<skill-name>/` to use it in one project only
+Install every skill as one plugin, `mf-skills`, from this repository's marketplace:
 
-The agent picks the skill up automatically when a request matches its description.
+```
+/plugin install mf-skills --marketplace mirandafialho/skills-and-prompts
+```
+
+On older Claude Code versions, run `/plugin marketplace add mirandafialho/skills-and-prompts` and then `/plugin install mf-skills@mirandafialho-skills`. The plugin ships each skill's whole folder, `references/` and `scripts/` included, from the `main` branch.
+
+For Claude Code on the web, enable the plugin in the settings of the repository you work in (`.claude/settings.json`), so every web session on that repository loads it:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "mirandafialho-skills": {
+      "source": { "source": "github", "repo": "mirandafialho/skills-and-prompts" }
+    }
+  },
+  "enabledPlugins": { "mf-skills@mirandafialho-skills": true }
+}
+```
+
+Without the plugin, copy a skill folder into `~/.claude/skills/<skill-name>/` (every project) or `<project>/.claude/skills/<skill-name>/` (one project). Copy the whole folder, not only `SKILL.md`.
+
+The agent picks a skill up automatically when a request matches its description.
 
 ## Conventions
 
+- All skills ship in the `mf-skills` plugin (`.claude-plugin/`). Bump `version` in `plugin.json` and `marketplace.json` when a skill changes.
 - One skill per folder under `skills/`, named in kebab-case with the `mf-` prefix (for example `mf-code-review`), with a `SKILL.md` at its root. The folder name and the `name` field in `SKILL.md` must match.
 - Keep `SKILL.md` focused on the workflow; move long checklists and templates into `references/`.
 - Keep prompts and skills generic; put project-specific details in placeholders or project overlay files.

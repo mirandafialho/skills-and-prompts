@@ -2,6 +2,8 @@
 
 Copy this into a repository as `.claude/review-rules.md` and fill it in. The mf-code-review skill reads it before every review, and these rules override its generic checklists. Delete any section that doesn't apply. Keep it short: rules here should be the things a new teammate would get wrong in their first PRs.
 
+You don't need this file if the project already keeps its rules elsewhere. The skill also reads `CLAUDE.md`, `AGENTS.md` and `.github/copilot-instructions.md`, plus path-scoped rules in `.github/instructions/*.instructions.md` (`applyTo:`) and `.claude/rules/**/*.md` (`paths:`), and the norms those files link to. Put only what is specific to reviewing here, and link to the rest instead of copying it.
+
 ```markdown
 # Review rules for <project name>
 
