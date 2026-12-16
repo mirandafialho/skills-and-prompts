@@ -1,6 +1,6 @@
 # Vue 3 / TypeScript review checklist
 
-Reminders of what tends to go wrong in Vue 3 + TypeScript code. Check the Vue version (some reactivity rules changed in 3.5) and the project's overlay rules first.
+Reminders of what tends to go wrong in Vue 3 + TypeScript code. Check the Vue version (some reactivity rules changed in 3.5) and the project's overlay rules first. Language-level JS/TS issues (promises, coercion, mutation, unsafe types) are in `javascript-typescript.md`.
 
 ## Contents
 - Reactivity

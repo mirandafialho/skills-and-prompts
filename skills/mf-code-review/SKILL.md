@@ -1,6 +1,6 @@
 ---
 name: mf-code-review
-description: Review code changes like a senior engineer — bugs, security, performance, conventions, tests and tech debt — for Laravel/PHP and Vue 3/TypeScript projects, then post the review as GitHub PR comments. Use this whenever the user asks to review, check, audit or "take a look at" a PR, a branch, a diff, staged or uncommitted changes, or asks "is this ready to merge?", "anything wrong with my changes?", "revisa esse PR", even if they never say "code review". Also use it before opening a PR or committing when the user wants a second pair of eyes.
+description: Review code changes like a senior engineer — bugs, security, performance, conventions, tests and tech debt — for Laravel/PHP, Vue 3, vanilla JavaScript/TypeScript and Node.js projects, then post the review as GitHub PR comments. Use this whenever the user asks to review, check, audit or "take a look at" a PR, a branch, a diff, staged or uncommitted changes, or asks "is this ready to merge?", "anything wrong with my changes?", "revisa esse PR", even if they never say "code review". Also use it before opening a PR or committing when the user wants a second pair of eyes.
 ---
 
 # Code Review
@@ -23,14 +23,14 @@ How to get each diff:
 - **Branch vs base:** find the base (`main`, `master` or `develop`; prefer the one the remote's HEAD points to: `git symbolic-ref refs/remotes/origin/HEAD`), then `git diff $(git merge-base HEAD <base>)...HEAD`. Use the merge base so changes that landed on the base branch afterwards don't show up as the author's.
 - **Staged/uncommitted:** `git diff --cached` for staged, `git diff` for unstaged; say which one(s) you reviewed.
 
-Note the size. For a very large diff (roughly 1,500+ changed lines), tell the user, review the riskiest areas first (auth, money, data writes, migrations, public endpoints), and say what got less attention. Skip generated and vendored files (`vendor/`, `node_modules/`, lock files, `public/build/`, compiled assets) unless the change is suspicious in itself, such as a lock file changing with no matching manifest change.
+Note the size. For a very large diff (roughly 1,500+ changed lines), tell the user, review the riskiest areas first (auth, money, data writes, migrations, public endpoints), and say what got less attention. Skip generated and vendored files (`vendor/`, `node_modules/`, lock files, `public/build/`, `dist/`, `build/`, `coverage/`, compiled assets) unless the change is suspicious in itself, such as a lock file changing with no matching manifest change.
 
 ## 2. Load project context
 
 Before judging anything, learn how this project does things, because a "problem" is often just the house style.
 
 - Read `CLAUDE.md` (root and any in changed directories) and `.claude/review-rules.md` if they exist. The overlay file's rules **override** the checklists in this skill: if it says "we use `$guarded = []` with FormRequest validation everywhere", don't flag mass assignment on that basis.
-- Check versions where they change the advice: `composer.json` (Laravel and PHP version, Pest vs PHPUnit, Larastan/PHPStan level), `package.json` (Vue version, TypeScript, Pinia, Vitest, ESLint config).
+- Check versions where they change the advice: `composer.json` (Laravel and PHP version, Pest vs PHPUnit, Larastan/PHPStan level), `package.json` (Vue version, TypeScript, Pinia, Vitest/Jest, ESLint config; for Node, `engines` or `.nvmrc` and `"type": "module"`), `tsconfig.json` (`strict` and related flags).
 - Read the PR title and body, linked issue and commit messages to understand **intent**. Review the change against what it is trying to do: a correct implementation of the wrong behaviour is a finding.
 - For a PR, find the linked issue (`gh pr view <n> --json closingIssuesReferences`, or an issue referenced in the body) and read it with its comments (`gh issue view <issue> --json title,body,comments`). Its **acceptance criteria** are the bar the change is reviewed against: a criterion the change doesn't meet is a finding. If there is no linked issue, review against the PR description and say so in the review.
 
@@ -41,7 +41,11 @@ If the repo has no overlay file, the review still works; at the end, offer to cr
 Read only what the diff touches:
 
 - `*.php`, `routes/`, `database/migrations/`, `config/`, Blade views → `references/laravel.md`
-- `*.vue`, `*.ts`, `*.tsx`, `*.js` in the frontend → `references/vue-ts.md`
+- Any JavaScript or TypeScript (`*.js`, `*.mjs`, `*.cjs`, `*.ts`, `*.tsx`, `*.mts`, `*.cts`, `<script>` in `*.vue`), frontend or backend → `references/javascript-typescript.md`
+- `*.vue`, and frontend code in a Vue app (components, composables, Pinia stores) → `references/vue-ts.md`
+- Server-side or CLI JS/TS on Node.js (servers, API routes, workers, scripts, `bin/`), and `package.json` dependency changes → `references/nodejs.md`
+
+A Node API in TypeScript gets both `javascript-typescript.md` and `nodejs.md`; a Vue component gets `javascript-typescript.md` and `vue-ts.md`.
 
 The checklists are reminders of what tends to go wrong, not a list to tick off in the output.
 
@@ -66,7 +70,7 @@ What to leave out, because it is noise:
 
 For each candidate finding, try to prove it wrong before keeping it: check whether a middleware, policy, global scope, FormRequest, cast or parent component already handles it. Drop what you can't support. If a finding depends on something you couldn't see (a config value, a different service), keep it only if it matters, and say what you assumed.
 
-If the project has fast checks available, you may run them on the changed files and fold real failures into the review: `php artisan test --filter=...`, `vendor/bin/pest <file>`, `vendor/bin/phpstan analyse <files>`, `npx vue-tsc --noEmit`, `npx eslint <files>`. Ask first if they need a database, Docker, or take long.
+If the project has fast checks available, you may run them on the changed files and fold real failures into the review: `php artisan test --filter=...`, `vendor/bin/pest <file>`, `vendor/bin/phpstan analyse <files>`, `npx vue-tsc --noEmit` or `npx tsc --noEmit`, `npx eslint <files>`, `npx vitest run <file>`, `npx jest <file>`, `node --test <file>`. Ask first if they need a database, Docker, or take long.
 
 ## 6. Classify
 
