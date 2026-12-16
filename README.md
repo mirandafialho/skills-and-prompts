@@ -70,6 +70,12 @@ The `mf-code-review` skill is generic on purpose. It reads each project's own ru
 
 **Claude Code on the web:** `mf-code-review` uses only `gh api` REST calls and read-only git, so it works in web sessions, where the `gh pr`, `gh issue` and GraphQL commands are refused. The other skills still use those commands and work only in the terminal or IDE for now.
 
+**Projects with their own review skill:** when a repository has a review skill of its own (for example `.claude/skills/<project>-review/`), Claude may pick that one for a plain "review this PR". To run this one, call it by name:
+
+```
+/mf-skills:mf-code-review 123 focus on the migration
+```
+
 ## Usage
 
 **Prompts:** copy a prompt from [PROMPTS.md](PROMPTS.md), fill in the placeholders, and paste it into your AI assistant.

@@ -1,5 +1,6 @@
 ---
 name: mf-code-review
+argument-hint: "[PR number | branch] [what to focus on]"
 description: Code review for PRs, branches and local diffs. Use when the user asks to review, check or audit a PR or diff ("revisa esse PR", "is this ready to merge?", "anything wrong with my changes?") or wants a second pair of eyes before a PR or commit. Reviews like a senior engineer for bugs, security, performance, tests and conventions in Laravel/PHP, Vue 3, JS/TS and Node.js, against the project's rules and the linked issue, then posts one GitHub review after the user confirms.
 ---
 
