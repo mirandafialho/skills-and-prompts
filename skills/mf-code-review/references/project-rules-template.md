@@ -1,6 +1,6 @@
 # Project review rules template
 
-Copy this into a repository as `.claude/review-rules.md` and fill it in. The code-review skill reads it before every review, and these rules override its generic checklists. Delete any section that doesn't apply. Keep it short: rules here should be the things a new teammate would get wrong in their first PRs.
+Copy this into a repository as `.claude/review-rules.md` and fill it in. The mf-code-review skill reads it before every review, and these rules override its generic checklists. Delete any section that doesn't apply. Keep it short: rules here should be the things a new teammate would get wrong in their first PRs.
 
 ```markdown
 # Review rules for <project name>
