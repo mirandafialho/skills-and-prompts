@@ -76,12 +76,6 @@ The `mf-code-review` skill is generic on purpose. It reads each project's own ru
 /mf-skills:mf-code-review 123 focus on the migration
 ```
 
-When `mf-code-review` is picked and the project has its own review skill, it first asks which one you want to run, unless you called it by name. It can't ask when the project's skill is picked instead, because then it never loads. To get the question in that case too, add this line to the project's `CLAUDE.md`, which is always loaded:
-
-```markdown
-When asked to review a PR or a diff and more than one review skill is available (for example this project's review skill and mf-code-review), ask which one to run before starting.
-```
-
 ## Usage
 
 **Prompts:** copy a prompt from [PROMPTS.md](PROMPTS.md), fill in the placeholders, and paste it into your AI assistant.
